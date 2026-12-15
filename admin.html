@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Dashboard | KUET Film Society</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <main class="login-screen" id="login-view">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="assets/logo.jpg" alt="KUET Film Society Logo" />
+        <div>
+          <span class="login-kicker">KUET FILM SOCIETY</span>
+          <h1>Admin Console</h1>
+        </div>
+      </div>
+      <p class="login-desc">Sign in with your society admin password to manage events, photo galleries, Executive Committee members, President's message, and live site settings.</p>
+
+      <form id="login-form" class="login-form">
+        <div class="field">
+          <label for="admin-password">Admin Password</label>
+          <div class="password-wrap">
+            <input type="password" id="admin-password" required autocomplete="current-password" placeholder="Enter admin password" />
+            <button type="button" id="toggle-pw-btn" class="btn-ghost-sm">Show</button>
+          </div>
+        </div>
+        <div id="login-error" class="alert-error" hidden></div>
+        <button type="submit" id="login-submit" class="btn btn-crimson btn-full">Sign In to Dashboard</button>
+      </form>
+
+      <div class="login-footer">
+        <a href="index.html">Back to Public Website</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dashboard Shell -->
+  <div class="admin-shell" id="dashboard-view" hidden>
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/logo.jpg" alt="KFS Logo" />
+        <div>
+          <strong>KFS ADMIN</strong>
+          <span>Live Vercel CMS</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin sections">
+        <button type="button" class="side-link active" data-tab="overview">Dashboard Overview</button>
+        <button type="button" class="side-link" data-tab="events">Events &amp; Galleries</button>
+        <button type="button" class="side-link" data-tab="committee">Executive Committee</button>
+        <button type="button" class="side-link" data-tab="site">President &amp; Site Info</button>
+        <button type="button" class="side-link" data-tab="media">Marquee &amp; History</button>
+        <button type="button" class="side-link" data-tab="backup">Backup &amp; Export</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-full btn-sm">Open Public Site</a>
+        <button type="button" id="logout-btn" class="btn btn-ghost-dark btn-full btn-sm">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle menu">Menu</button>
+          <div>
+            <h1 id="tab-heading">Dashboard Overview</h1>
+            <span id="sync-status" class="sync-status">Checking live status...</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="dirty-badge" class="dirty-badge" hidden>Unsaved Changes</span>
+          <button type="button" id="refresh-btn" class="btn btn-outline-dark btn-sm">Reload Live</button>
+          <button type="button" id="publish-btn" class="btn btn-crimson btn-sm">Save &amp; Publish Live</button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <div class="admin-content">
+        <!-- Tab 1: Overview -->
+        <section class="tab-panel active" id="tab-overview">
+          <div class="kpi-grid" id="kpi-grid"></div>
+
+          <div class="overview-split">
+            <div class="panel-box">
+              <div class="panel-head">
+                <h2>Events by Category</h2>
+                <button type="button" class="btn btn-outline-dark btn-xs" data-jump="events">Manage Events</button>
+              </div>
+              <div id="events-breakdown" class="breakdown-list"></div>
+            </div>
+
+            <div class="panel-box">
+              <div class="panel-head">
+                <h2>Executive Committee Breakdown</h2>
+                <button type="button" class="btn btn-outline-dark btn-xs" data-jump="committee">Manage Members</button>
+              </div>
+              <div id="committee-breakdown" class="breakdown-list"></div>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-head">
+              <h2>Quick Actions</h2>
+            </div>
+            <div class="quick-actions">
+              <button type="button" class="btn btn-crimson btn-sm" id="qa-add-event">+ Add New Event</button>
+              <button type="button" class="btn btn-outline-dark btn-sm" id="qa-add-member">+ Add Committee Member</button>
+              <button type="button" class="btn btn-outline-dark btn-sm" data-jump="site">Edit President's Message</button>
+              <button type="button" class="btn btn-outline-dark btn-sm" data-jump="media">Update Sliding Marquee</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Events & Galleries -->
+        <section class="tab-panel" id="tab-events" hidden>
+          <div class="toolbar-row">
+            <div class="toolbar-inputs">
+              <input type="search" id="admin-ev-search" placeholder="Search events by title or date..." />
+              <select id="admin-ev-cat-filter">
+                <option value="all">All Categories</option>
+                <option value="screenings">Film Screenings (Chitroporbo)</option>
+                <option value="festivals">Festivals &amp; Showcases (Chitrobilash)</option>
+                <option value="workshops">Workshops &amp; Craft</option>
+                <option value="collaborations">Inter-University Collaborations</option>
+                <option value="campus">Campus Culture &amp; Milestones</option>
+              </select>
+            </div>
+            <button type="button" id="add-event-btn" class="btn btn-crimson btn-sm">+ Add New Event</button>
+          </div>
+          <div id="admin-events-list" class="stack-list"></div>
+        </section>
+
+        <!-- Tab 3: Executive Committee -->
+        <section class="tab-panel" id="tab-committee" hidden>
+          <div class="toolbar-row">
+            <div class="toolbar-inputs">
+              <input type="search" id="admin-ec-search" placeholder="Search committee member or role..." />
+              <select id="admin-ec-group-filter">
+                <option value="all">All Role Groups</option>
+                <option value="leadership">Leadership</option>
+                <option value="secretaries">Secretaries</option>
+                <option value="assistant">Assistant Secretaries</option>
+                <option value="junior">Junior Executives</option>
+              </select>
+            </div>
+            <button type="button" id="add-member-btn" class="btn btn-crimson btn-sm">+ Add Member</button>
+          </div>
+          <div id="admin-committee-list" class="admin-ec-grid"></div>
+        </section>
+
+        <!-- Tab 4: President & Site Info -->
+        <section class="tab-panel" id="tab-site" hidden>
+          <div class="two-col-form">
+            <div class="panel-box">
+              <h2>President's Message</h2>
+              <div class="field">
+                <label for="pres-name">President Name</label>
+                <input type="text" id="pres-name" />
+              </div>
+              <div class="field">
+                <label for="pres-role">Plate Role Title</label>
+                <input type="text" id="pres-role" />
+              </div>
+              <div class="field">
+                <label for="pres-sign-meta">Signature Subtitle</label>
+                <input type="text" id="pres-sign-meta" />
+              </div>
+              <div class="field">
+                <label for="pres-image">Portrait URL or Path</label>
+                <div class="upload-row">
+                  <input type="text" id="pres-image" />
+                  <label class="btn btn-outline-dark btn-sm upload-lbl">
+                    Upload Image
+                    <input type="file" id="pres-upload" accept="image/*" hidden />
+                  </label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="pres-quote">Highlighted Quote</label>
+                <textarea id="pres-quote" rows="3"></textarea>
+              </div>
+              <div class="field">
+                <label for="pres-p1">Paragraph 1</label>
+                <textarea id="pres-p1" rows="4"></textarea>
+              </div>
+              <div class="field">
+                <label for="pres-p2">Paragraph 2</label>
+                <textarea id="pres-p2" rows="4"></textarea>
+              </div>
+              <button type="button" id="apply-site-btn" class="btn btn-crimson btn-sm">Apply Site &amp; President Changes</button>
+            </div>
+
+            <div class="panel-box">
+              <h2>Hero &amp; Contact Settings</h2>
+              <div class="field">
+                <label for="hero-desc-input">Hero Intro Paragraph</label>
+                <textarea id="hero-desc-input" rows="3"></textarea>
+              </div>
+              <div class="stats-edit-grid" id="stats-edit-grid"></div>
+              <div class="field">
+                <label for="contact-address">Club Room &amp; Address</label>
+                <input type="text" id="contact-address" />
+              </div>
+              <div class="field">
+                <label for="contact-map">Google Maps URL</label>
+                <input type="url" id="contact-map" />
+              </div>
+              <div class="field-pair">
+                <div class="field">
+                  <label for="contact-phone">Phone</label>
+                  <input type="text" id="contact-phone" />
+                </div>
+                <div class="field">
+                  <label for="contact-email">Email</label>
+                  <input type="email" id="contact-email" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="contact-fb">Facebook URL</label>
+                <input type="url" id="contact-fb" />
+              </div>
+              <div class="field">
+                <label for="contact-ig">Instagram URL</label>
+                <input type="url" id="contact-ig" />
+              </div>
+              <div class="field">
+                <label for="contact-yt">YouTube URL</label>
+                <input type="url" id="contact-yt" />
+              </div>
+              <div class="field">
+                <label for="contact-form-url">Membership Form URL</label>
+                <input type="url" id="contact-form-url" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 5: Marquee & History -->
+        <section class="tab-panel" id="tab-media" hidden>
+          <div class="panel-box" style="margin-bottom: 24px;">
+            <div class="panel-head">
+              <h2>Sliding Marquee Row 1 (Right to Left)</h2>
+              <button type="button" class="btn btn-crimson btn-xs" id="add-m1-btn">+ Add Slide</button>
+            </div>
+            <div id="m1-list" class="media-admin-grid"></div>
+          </div>
+
+          <div class="panel-box" style="margin-bottom: 24px;">
+            <div class="panel-head">
+              <h2>Sliding Marquee Row 2 (Left to Right)</h2>
+              <button type="button" class="btn btn-crimson btn-xs" id="add-m2-btn">+ Add Slide</button>
+            </div>
+            <div id="m2-list" class="media-admin-grid"></div>
+          </div>
+
+          <div class="panel-box" style="margin-bottom: 24px;">
+            <div class="panel-head">
+              <h2>History Timeline (About Page)</h2>
+              <button type="button" class="btn btn-crimson btn-xs" id="add-timeline-btn">+ Add Milestone</button>
+            </div>
+            <div id="admin-timeline-list" class="stack-list"></div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-head">
+              <h2>Chaplin Fest &amp; Early Archive Photos</h2>
+              <button type="button" class="btn btn-crimson btn-xs" id="add-archive-btn">+ Add Archive Photo</button>
+            </div>
+            <div id="admin-archive-list" class="media-admin-grid"></div>
+          </div>
+        </section>
+
+        <!-- Tab 6: Backup & Export -->
+        <section class="tab-panel" id="tab-backup" hidden>
+          <div class="panel-box">
+            <h2>Backup, Export &amp; Recovery</h2>
+            <p class="muted-text">Download a complete snapshot of your live website data at any time, or reset back to the built-in static dataset in <code>js/data.js</code> and republish.</p>
+            <div class="quick-actions" style="margin-top: 18px;">
+              <button type="button" id="export-json-btn" class="btn btn-crimson btn-sm">Download content.json</button>
+              <button type="button" id="export-datajs-btn" class="btn btn-outline-dark btn-sm">Download js/data.js</button>
+              <button type="button" id="reset-defaults-btn" class="btn btn-outline-dark btn-sm">Reset Draft to Built-in Defaults</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Editor -->
+  <div class="modal-backdrop" id="editor-modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title">Edit Item</h2>
+        <button type="button" id="modal-close" class="btn btn-outline-dark btn-xs">Close</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

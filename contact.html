@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | KUET Film Society</title>
+  <meta name="description" content="Visit KUET Film Society at SWC - 304, Khulna University of Engineering & Technology or contact us by phone, email, or social channels." />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Sticky Navbar with Dropdown Menus -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="KUET Film Society Home">
+        <img src="assets/logo.jpg" alt="KUET Film Society Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">KUET FILM SOCIETY</span>
+          <span class="brand-sub">Chitroporbo &amp; Chitrobilash</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+
+        <div class="nav-item">
+          <button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false">
+            About <span class="caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="about.html">About Us &amp; Vision</a>
+            <a href="index.html#president">Message from President</a>
+            <a href="about.html#history">History &amp; Archive</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false">
+            Events <span class="caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="events.html">All Events</a>
+            <a href="events.html?category=screenings">Film Screenings (Chitroporbo)</a>
+            <a href="events.html?category=festivals">Festivals &amp; Showcases (Chitrobilash)</a>
+            <a href="events.html?category=workshops">Workshops &amp; Craft</a>
+            <a href="events.html?category=collaborations">Inter-University Collaborations</a>
+            <a href="events.html?category=campus">Campus Culture &amp; Milestones</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false">
+            Committee <span class="caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="committee.html">Executive Committee 2026-27</a>
+            <a href="committee.html?group=leadership">Leadership</a>
+            <a href="committee.html?group=secretaries">Secretaries</a>
+            <a href="committee.html?group=assistant">Assistant Secretaries</a>
+            <a href="committee.html?group=junior">Junior Executives</a>
+          </div>
+        </div>
+
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://forms.gle/njNtyPaKG7aR6Hgp6" target="_blank" rel="noopener noreferrer" class="btn btn-crimson btn-sm">Join KFS</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <span class="eyebrow-label">Menu</span>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">Close</button>
+    </div>
+    <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-link">Home</a>
+
+      <div class="mobile-group">
+        <button type="button" class="mobile-group-btn">About <span>+</span></button>
+        <div class="mobile-sublinks">
+          <a href="about.html">About Us &amp; Vision</a>
+          <a href="index.html#president">Message from President</a>
+          <a href="about.html#history">History &amp; Archive</a>
+        </div>
+      </div>
+
+      <div class="mobile-group">
+        <button type="button" class="mobile-group-btn">Events <span>+</span></button>
+        <div class="mobile-sublinks">
+          <a href="events.html">All Events</a>
+          <a href="events.html?category=screenings">Film Screenings</a>
+          <a href="events.html?category=festivals">Festivals &amp; Showcases</a>
+          <a href="events.html?category=workshops">Workshops &amp; Craft</a>
+          <a href="events.html?category=collaborations">Collaborations</a>
+          <a href="events.html?category=campus">Campus &amp; Milestones</a>
+        </div>
+      </div>
+
+      <div class="mobile-group">
+        <button type="button" class="mobile-group-btn">Committee <span>+</span></button>
+        <div class="mobile-sublinks">
+          <a href="committee.html">All EC 2026-27 Members (68)</a>
+          <a href="committee.html?group=leadership">Leadership</a>
+          <a href="committee.html?group=secretaries">Secretaries</a>
+          <a href="committee.html?group=assistant">Assistant Secretaries</a>
+          <a href="committee.html?group=junior">Junior Executives</a>
+        </div>
+      </div>
+
+      <a href="contact.html" class="mobile-link">Contact</a>
+    </nav>
+    <div class="mobile-drawer-foot">
+      <a href="https://forms.gle/njNtyPaKG7aR6Hgp6" target="_blank" rel="noopener noreferrer" class="btn btn-crimson btn-block">Apply for Membership</a>
+      <p class="mobile-meta">Call: 01558-104597 | SWC - 304, KUET</p>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span>&gt;</span>
+          <span class="breadcrumb-cur">Contact</span>
+        </div>
+        <h1 class="page-banner-title">Connect With Us</h1>
+        <p class="page-banner-desc">Reach KUET Film Society at the Student Welfare Centre for screening partnerships, festival collaborations, workshops, or general membership.</p>
+      </div>
+    </section>
+
+    <section class="contact-page-section">
+      <div class="container contact-split">
+        <div class="contact-panel">
+          <h2>Society Office &amp; Channels</h2>
+          <div class="contact-row">
+            <strong>Club Room</strong>
+            <p>SWC - 304, Student Welfare Centre, Khulna University of Engineering &amp; Technology, Khulna 9203, Bangladesh</p>
+          </div>
+          <div class="contact-row">
+            <strong>Location Map</strong>
+            <a href="https://maps.app.goo.gl/czQ6aCGvY3inu7yY7" target="_blank" rel="noopener noreferrer">Open KUET Film Society on Google Maps</a>
+          </div>
+          <div class="contact-row">
+            <strong>Phone</strong>
+            <a href="tel:01558104597">01558-104597</a>
+          </div>
+          <div class="contact-row">
+            <strong>Email</strong>
+            <a href="mailto:filmsocietykuet@gmail.com">filmsocietykuet@gmail.com</a>
+          </div>
+
+          <div class="social-row">
+            <a href="https://www.facebook.com/kuetfilmsociety/" target="_blank" rel="noopener noreferrer" class="btn btn-crimson btn-sm">Facebook</a>
+            <a href="https://www.instagram.com/kuetfilmsociety/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm">Instagram</a>
+            <a href="https://www.youtube.com/kuetfilmsociety" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm">YouTube</a>
+          </div>
+        </div>
+
+        <div class="contact-panel">
+          <h2>Join or Collaborate</h2>
+          <div class="contact-row">
+            <strong>Student Membership</strong>
+            <p>KUET students across all batches and departments are welcome to join screenings, film addas, and production crews.</p>
+          </div>
+          <div class="contact-row">
+            <strong>Collaborations &amp; Screenings</strong>
+            <p>University film societies, cultural clubs, and independent filmmakers looking to host joint screenings or workshops can write directly to our email desk.</p>
+          </div>
+          <div class="social-row">
+            <a href="https://forms.gle/njNtyPaKG7aR6Hgp6" target="_blank" rel="noopener noreferrer" class="btn btn-crimson">Online Membership Form</a>
+            <a href="committee.html" class="btn btn-outline-dark">Meet EC 2026-27</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Institutional 4-Column Dark Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-top">
+            <img src="assets/logo.jpg" alt="KUET Film Society Logo" class="footer-logo" />
+            <div>
+              <strong>KUET FILM SOCIETY</strong>
+              <span>Established 2007</span>
+            </div>
+          </div>
+          <p class="footer-about">
+            KUET Film Society (KFS) is a platform for movie lovers at Khulna University of Engineering &amp; Technology to watch, share, and celebrate cinema.
+          </p>
+          <div class="footer-socials">
+            <a href="https://www.facebook.com/kuetfilmsociety/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.instagram.com/kuetfilmsociety/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.youtube.com/kuetfilmsociety" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; History</a></li>
+            <li><a href="index.html#president">President's Message</a></li>
+            <li><a href="committee.html">Executive Committee 2026-27</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="admin.html">Admin Panel</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Event Categories</h3>
+          <ul>
+            <li><a href="events.html">All Events</a></li>
+            <li><a href="events.html?category=screenings">Film Screenings</a></li>
+            <li><a href="events.html?category=festivals">Festivals &amp; Showcases</a></li>
+            <li><a href="events.html?category=workshops">Workshops &amp; Craft</a></li>
+            <li><a href="events.html?category=collaborations">Collaborations</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Connect With Us</h3>
+          <ul>
+            <li>SWC - 304, Khulna University of Engineering &amp; Technology, Khulna 9203</li>
+            <li><a href="https://maps.app.goo.gl/czQ6aCGvY3inu7yY7" target="_blank" rel="noopener noreferrer">Open Location in Google Maps</a></li>
+            <li>Phone: <a href="tel:01558104597">01558-104597</a></li>
+            <li>Email: <a href="mailto:filmsocietykuet@gmail.com">filmsocietykuet@gmail.com</a></li>
+            <li><a href="https://forms.gle/njNtyPaKG7aR6Hgp6" target="_blank" rel="noopener noreferrer">Online Membership Form</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>KUET Film Society | SWC - 304, KUET, Khulna</span>
+        <span>Made by <a href="https://draft-and-deploy-wine.vercel.app/" target="_blank" rel="noopener noreferrer">Draft &amp; Deploy Co.</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+*.docx
+PRESIDENT-ASIF KARIM SIFAT.jpg
+WhatsApp Image*
+node_modules
+.env*
+.vercel

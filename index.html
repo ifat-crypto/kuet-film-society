@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KUET Film Society | Watch. Dissect. Create.</title>
+  <meta name="description" content="Official website of KUET Film Society (KFS), established in 2007 at Khulna University of Engineering & Technology. Screenings, student cinema, workshops, and campus film culture." />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Sticky Navbar with Dropdown Menus -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="KUET Film Society Home">
+        <img src="assets/logo.jpg" alt="KUET Film Society Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">KUET FILM SOCIETY</span>
+          <span class="brand-sub">Chitroporbo &amp; Chitrobilash</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+
+        <div class="nav-item">
+          <button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false">
+            About <span class="caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="about.html">About Us &amp; Vision</a>
+            <a href="index.html#president">Message from President</a>
+            <a href="about.html#history">History &amp; Archive</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false">
+            Events <span class="caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="events.html">All Events</a>
+            <a href="events.html?category=screenings">Film Screenings (Chitroporbo)</a>
+            <a href="events.html?category=festivals">Festivals &amp; Showcases (Chitrobilash)</a>
+            <a href="events.html?category=workshops">Workshops &amp; Craft</a>
+            <a href="events.html?category=collaborations">Inter-University Collaborations</a>
+            <a href="events.html?category=campus">Campus Culture &amp; Milestones</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" class="nav-trigger" aria-haspopup="true" aria-expanded="false">
+            Committee <span class="caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="committee.html">Executive Committee 2026-27</a>
+            <a href="committee.html?group=leadership">Leadership</a>
+            <a href="committee.html?group=secretaries">Secretaries</a>
+            <a href="committee.html?group=assistant">Assistant Secretaries</a>
+            <a href="committee.html?group=junior">Junior Executives</a>
+          </div>
+        </div>
+
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://forms.gle/njNtyPaKG7aR6Hgp6" target="_blank" rel="noopener noreferrer" class="btn btn-crimson btn-sm">Join KFS</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <span class="eyebrow-label">Menu</span>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">Close</button>
+    </div>
+    <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+      <a href="index.html" class="mobile-link">Home</a>
+
+      <div class="mobile-group">
+        <button type="button" class="mobile-group-btn">About <span>+</span></button>
+        <div class="mobile-sublinks">
+          <a href="about.html">About Us &amp; Vision</a>
+          <a href="index.html#president">Message from President</a>
+          <a href="about.html#history">History &amp; Archive</a>
+        </div>
+      </div>
+
+      <div class="mobile-group">
+        <button type="button" class="mobile-group-btn">Events <span>+</span></button>
+        <div class="mobile-sublinks">
+          <a href="events.html">All Events</a>
+          <a href="events.html?category=screenings">Film Screenings</a>
+          <a href="events.html?category=festivals">Festivals &amp; Showcases</a>
+          <a href="events.html?category=workshops">Workshops &amp; Craft</a>
+          <a href="events.html?category=collaborations">Collaborations</a>
+          <a href="events.html?category=campus">Campus &amp; Milestones</a>
+        </div>
+      </div>
+
+      <div class="mobile-group">
+        <button type="button" class="mobile-group-btn">Committee <span>+</span></button>
+        <div class="mobile-sublinks">
+          <a href="committee.html">All EC 2026-27 Members (68)</a>
+          <a href="committee.html?group=leadership">Leadership</a>
+          <a href="committee.html?group=secretaries">Secretaries</a>
+          <a href="committee.html?group=assistant">Assistant Secretaries</a>
+          <a href="committee.html?group=junior">Junior Executives</a>
+        </div>
+      </div>
+
+      <a href="contact.html" class="mobile-link">Contact</a>
+    </nav>
+    <div class="mobile-drawer-foot">
+      <a href="https://forms.gle/njNtyPaKG7aR6Hgp6" target="_blank" rel="noopener noreferrer" class="btn btn-crimson btn-block">Apply for Membership</a>
+      <p class="mobile-meta">Call: 01558-104597 | SWC - 304, KUET</p>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="tag-box tag-crimson">Established 2007</span>
+            <span class="eyebrow-label">Khulna University of Engineering &amp; Technology</span>
+          </div>
+          <h1 class="hero-title">
+            CINEMA AT KUET.<br />
+            <span class="accent-crimson">WATCH.</span>
+            <span class="accent-amber">DISSECT.</span><br />
+            CREATE.
+          </h1>
+          <p class="hero-desc">
+            KUET Film Society brings celebrated cinema to campus through <strong>Chitroporbo</strong> and champions student-made shorts and independent filmmaking through <strong>Chitrobilash</strong>. A vibrant home for cinephiles, critics, and emerging filmmakers since 2007.
+          </p>
+          <div class="hero-cta">
+            <a href="events.html" class="btn btn-crimson">Explore Events</a>
+            <a href="https://forms.gle/njNtyPaKG7aR6Hgp6" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Join the Society</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame hero-frame-main">
+            <img src="assets/docx/fig05_utshob_auditorium.png" alt="Students watching film screening inside KUET auditorium" />
+            <div class="frame-caption">
+              <span>KUET Auditorium</span>
+              <span>Campus Screening Tradition</span>
+            </div>
+          </div>
+          <div class="hero-subframes">
+            <div class="hero-frame hero-frame-sub">
+              <img src="assets/events/banalata_express_01.jpg" alt="Evening with Banalata Express screening" />
+              <div class="frame-caption">
+                <span>Chitroporbo Screening</span>
+              </div>
+            </div>
+            <div class="hero-frame hero-frame-sub">
+              <img src="assets/docx/fig01_bonolota_poster.png" alt="Chitroporbo Chapter 2 Banalata Express poster" />
+              <div class="frame-caption">
+                <span>Banalata Express Poster</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Stat Strip -->
+      <div class="hero-stats-wrap">
+        <div class="container hero-stats">
+          <div class="stat-cell">
+            <span class="stat-num">2007</span>
+            <span class="stat-label">Founded at KUET</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-num">600+</span>
+            <span class="stat-label">Peak Screening Registrations</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-num">68</span>
+            <span class="stat-label">Executive Committee 2026-27</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-num">13K+</span>
+            <span class="stat-label">Community Followers</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual-Direction Sliding Image Rows -->
+    <section class="marquee-section" id="gallery">
+      <div class="container section-head-row">
+        <div>
+          <span class="section-kicker">Gallery Highlights</span>
+          <h2 class="section-title">Moments On &amp; Off Screen</h2>
+        </div>
+        <p class="section-note">From packed auditorium screenings and handwritten reaction walls to inter-university film addas and historic festivals. Click any photo to enlarge.</p>
+      </div>
+
+      <div class="marquee-wrapper" aria-label="Sliding gallery row moving right to left">
+        <div class="marquee-track marquee-rtl" id="marquee-track-1"></div>
+      </div>
+
+      <div class="marquee-wrapper marquee-wrapper-second" aria-label="Sliding gallery row moving left to right">
+        <div class="marquee-track marquee-ltr" id="marquee-track-2"></div>
+      </div>
+    </section>
+
+    <!-- Highlighted Message from the President -->
+    <section class="president-section" id="president">
+      <div class="container president-grid">
+        <div class="president-portrait-col">
+          <div class="portrait-frame">
+            <img src="assets/president.jpg" alt="Md. Asif Karim Sifat, President of KUET Film Society" />
+          </div>
+          <div class="president-plate">
+            <span class="plate-role">President | Executive Committee 2026-27</span>
+            <h3 class="plate-name">MD. ASIF KARIM SIFAT</h3>
+            <span class="plate-org">KUET Film Society</span>
+          </div>
+        </div>
+
+        <div class="president-message-col">
+          <span class="section-kicker kicker-dark">Leadership Voice</span>
+          <h2 class="section-title title-dark">Message from the President</h2>
+          <blockquote class="president-quote">
+            "Cinema at an engineering campus is never just an escape after classes. It is how we keep our imagination sharp, ask harder questions about society, and find common ground in the dark of an auditorium."
+          </blockquote>
+          <div class="president-body">
+            <p>
+              Since 2007, KUET Film Society has stood as a meeting point for students who love cinema deeply enough to study it, debate it, and build stories of their own. Whether we are welcoming over six hundred registrations for a winter <strong>Chitroporbo</strong> screening like <em>Daruchini Dwip</em>, turning the auditorium into an open dialogue after <em>Utshob</em> and <em>Banalata Express</em>, or staging student creations under <strong>Chitrobilash</strong>, every seat filled reminds us why campus culture matters.
+            </p>
+            <p>
+              With our 68-member Executive Committee for 2026-27, we are committed to expanding hands-on workshops in screenwriting, cinematography, and editing while strengthening collaborations with fellow university film societies across Bangladesh. Pick up a camera, bring a notebook to a film adda, or join us at the next screening. Your frame belongs here.
+            </p>
+          </div>
+          <div class="president-sign">
+            <span class="sign-name">Md. Asif Karim Sifat</span>
+            <span class="sign-meta">President, KUET Film Society (2026-27)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Redesigned Editorial About & Activities Section (JUCC + DUFS Style) -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="about-split">
+          <div>
+            <span class="section-kicker kicker-dark">Who We Are</span>
+            <h2 class="section-title title-dark">A Campus Home for Cinema &amp; Creators</h2>
+            <p class="about-lead">
+              At Khulna University of Engineering &amp; Technology, KUET Film Society brings together people who enjoy watching films, want to talk about what they watch, or have a story they want to put on screen. Open to KUET students and faculty interested in cinema, the Society bridges film appreciation with hands-on creative practice.
+            </p>
+            <a href="about.html" class="btn btn-outline-dark">Explore Our Story &amp; History</a>
+
+            <div class="about-pillars-editorial">
+              <article class="pillar-editorial-item">
+                <h3>Chitroporbo Screenings</h3>
+                <p>Regular campus auditorium screenings of acclaimed Bangladeshi and world cinema paired with reaction walls and post-film open discussions.</p>
+              </article>
+              <article class="pillar-editorial-item">
+                <h3>Chitrobilash Showcases</h3>
+                <p>Dedicated festival platform for student-made short films, stage-meets-screen adaptations, and independent campus filmmaking.</p>
+              </article>
+              <article class="pillar-editorial-item">
+                <h3>Hands-On Workshops</h3>
+                <p>Practical training sessions in screenwriting, storytelling, cinematography, and editing led by experienced filmmakers and instructors.</p>
+              </article>
+              <article class="pillar-editorial-item">
+                <h3>Campus &amp; Inter-Varsity Ties</h3>
+                <p>Collaborative film exchanges with Khulna University film clubs, campus cultural organizations, and university-wide cultural documentation.</p>
+              </article>
+            </div>
+          </div>
+
+          <aside class="vision-panel">
+            <span class="section-kicker kicker-dark">Vision &amp; Mission</span>
+            <h3>Why We Exist</h3>
+            <p>
+              KUET Film Society envisions a dynamic and inclusive platform where the power of cinema transcends the screen, sparking creativity, intellectual engagement, and social impact within the KUET community and beyond.
+            </p>
+            <ul class="mission-list">
+              <li><strong>Celebrate Cinema:</strong> Explore film history, cultures, and craft from Bangladesh and around the world.</li>
+              <li><strong>Develop Filmmakers:</strong> Build practical skills in screenwriting, directing, camera work, and editing.</li>
+              <li><strong>Unite Audiences:</strong> Connect campus audiences with independent cinema and emerging student creators.</li>
+              <li><strong>Spark Dialogue:</strong> Create space for film criticism, reviews, and cultural conversations.</li>
+              <li><strong>Build Connections:</strong> Partner with campus clubs, university societies, and film festivals.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlighted Events Preview (Links to events.html) -->
+    <section class="home-events-section" id="featured-events">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="section-kicker">Featured Programmes</span>
+            <h2 class="section-title">Recent Screenings &amp; Events</h2>
+          </div>
+          <p class="section-note">Highlights from Chitroporbo screenings, Chitrobilash showcases, inter-university film nights, and campus cultural coverage.</p>
+        </div>
+
+        <div class="home-events-grid" id="home-events-grid"></div>
+
+        <div class="center-cta">
+          <a href="events.html" class="btn btn-crimson">View All Events &amp; Photo Galleries</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Membership Callout Banner -->
+    <section class="cta-banner">
+      <div class="container cta-banner-inner">
+        <div class="cta-copy">
+          <span class="eyebrow-label">Open to KUET Students &amp; Cinephiles</span>
+          <h2>Ready for the Next Frame?</h2>
+          <p>Sign up online to join screenings, film discussions, scriptwriting workshops, and student film crews.</p>
+        </div>
+        <div class="cta-action">
+          <a href="https://forms.gle/njNtyPaKG7aR6Hgp6" target="_blank" rel="noopener noreferrer" class="btn btn-dark-solid">Apply for Membership</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Institutional 4-Column Dark Footer (JUCC / DUCC Style) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-top">
+            <img src="assets/logo.jpg" alt="KUET Film Society Logo" class="footer-logo" />
+            <div>
+              <strong>KUET FILM SOCIETY</strong>
+              <span>Established 2007</span>
+            </div>
+          </div>
+          <p class="footer-about">
+            KUET Film Society (KFS) is a platform for movie lovers at Khulna University of Engineering &amp; Technology to watch, share, and celebrate cinema.
+          </p>
+          <div class="footer-socials">
+            <a href="https://www.facebook.com/kuetfilmsociety/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.instagram.com/kuetfilmsociety/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.youtube.com/kuetfilmsociety" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; History</a></li>
+            <li><a href="index.html#president">President's Message</a></li>
+            <li><a href="committee.html">Executive Committee 2026-27</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="admin.html">Admin Panel</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Event Categories</h3>
+          <ul>
+            <li><a href="events.html">All Events</a></li>
+            <li><a href="events.html?category=screenings">Film Screenings</a></li>
+            <li><a href="events.html?category=festivals">Festivals &amp; Showcases</a></li>
+            <li><a href="events.html?category=workshops">Workshops &amp; Craft</a></li>
+            <li><a href="events.html?category=collaborations">Collaborations</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Connect With Us</h3>
+          <ul>
+            <li>SWC - 304, Khulna University of Engineering &amp; Technology, Khulna 9203</li>
+            <li><a href="https://maps.app.goo.gl/czQ6aCGvY3inu7yY7" target="_blank" rel="noopener noreferrer">Open Location in Google Maps</a></li>
+            <li>Phone: <a href="tel:01558104597">01558-104597</a></li>
+            <li>Email: <a href="mailto:filmsocietykuet@gmail.com">filmsocietykuet@gmail.com</a></li>
+            <li><a href="https://forms.gle/njNtyPaKG7aR6Hgp6" target="_blank" rel="noopener noreferrer">Online Membership Form</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>KUET Film Society | SWC - 304, KUET, Khulna</span>
+        <span>Made by <a href="https://draft-and-deploy-wine.vercel.app/" target="_blank" rel="noopener noreferrer">Draft &amp; Deploy Co.</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sharp Multi-Photo Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image viewer">
+    <div class="lightbox-bar">
+      <div class="lightbox-meta">
+        <span id="lightbox-counter">01 / 01</span>
+        <span id="lightbox-title">KUET Film Society</span>
+      </div>
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close gallery">Close</button>
+    </div>
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">&lt;</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">&gt;</button>
+    </div>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
