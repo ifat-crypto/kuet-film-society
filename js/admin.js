@@ -1039,10 +1039,17 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password: adminPasswordInput.value })
       });
-      const payload = await res.json().catch(function () {
-        return {};
-      });
+      const contentType = res.headers.get("content-type") || "";
+      const isJson = contentType.indexOf("application/json") !== -1;
+      const payload = isJson
+        ? await res.json().catch(function () {
+            return {};
+          })
+        : {};
       if (!res.ok) {
+        if (!isJson && (res.status === 404 || res.status === 501 || res.status === 405)) {
+          throw new Error("Admin API is unavailable on a static server. Start local server.mjs or use the live Vercel URL.");
+        }
         throw new Error(payload.error || "Invalid credentials.");
       }
       adminPasswordInput.value = "";

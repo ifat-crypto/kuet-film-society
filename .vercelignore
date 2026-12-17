@@ -4,3 +4,5 @@ WhatsApp Image*
 node_modules
 .env*
 .vercel
+.local-cms
+server.mjs
